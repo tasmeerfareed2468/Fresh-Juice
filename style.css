@@ -1,0 +1,763 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #fff7f0, #fffdf9);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   Navbar
+========================================= */
+.navbar {
+
+    background-color: #07142b;
+    padding: 15px 20px;
+    box-shadow: 0 5px 15px solid rgba(67, 12, 12, 0.962);
+}
+
+.logos {
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+.logos:hover {
+    transform: rotate(10deg) scale(1.05);
+}
+/* Sticky Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999; /* Navbar hamesha sab ke upar rahegi */
+    width: 100%;
+     background-color: #07142b;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero Buttons Responsive Fix */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;              /* buttons ke darmiyan controlled gap */
+    margin-top: 25px;
+    align-items: center;
+}
+
+.hero-buttons .hero-btn,
+.hero-buttons .learn-btn {
+    margin: 0 !important;   /* extra margin remove */
+    width: auto;
+}
+
+/* Mobile View */
+@media (max-width: 575.98px) {
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center; /* center aligned */
+        gap: 10px;           /* mobile par kam gap */
+    }
+
+    .hero-buttons .hero-btn,
+    .hero-buttons .learn-btn {
+        width: 220px;        /* dono buttons same width */
+        text-align: center;
+    }
+}
+
+/* Tablet and Above */
+@media (min-width: 576px) {
+    .hero-buttons {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+/* Large Screens */
+@media (min-width: 992px) {
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+}
+
+.navbar-nav {
+    margin-left: auto;
+    gap: 25px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-link {
+    color: white !important;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: rgb(193, 0, 183);
+    left: 0;
+    bottom: -5px;
+    transition: 0.4s;
+    border-radius: 20px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+
+}
+
+.nav-link:hover {
+    transform: translateY(-3px);
+
+}
+
+.cart-icon {
+    color: white;
+    font-size: 23px;
+    transition: 0.3s;
+}
+
+.cart-icon:hover {
+ background: linear-gradient(135deg, #ff8a00, #e52e71);
+    /* Aap apni pasand ka gradient color yahan badal sakte hain */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: scale(1.2);
+}
+
+/* =========================================
+   Hero Section
+========================================= */
+.hero-section {
+    padding: 100px 0;
+    background: #f8f7f4;
+}
+
+.fresh {
+    font-size: 75px;
+    font-weight: 900;
+    color: #111;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.daily {
+    background: linear-gradient(135deg, #ff8a00, #e52e71);
+    /* Aap apni pasand ka gradient color yahan badal sakte hain */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    /* Gradient sahi se render hone ke liye */
+
+    display: inline-block;
+}
+
+.heropara {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    background: linear-gradient(to right, #ff7a00, #ff2d95);
+    color: #fff;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.25);
+    transition: 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+.learn-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    border: 2px solid #ff7a00;
+    border-radius: 50px;
+    color: #ff7a00;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.learn-btn:hover {
+    background: #ff7a00;
+    color: #fff;
+}
+
+.hero-img {
+    max-width: 100%;
+    width: 500px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+/* =========================================
+   Features Section
+========================================= */
+.features {
+    padding: 70px 0;
+}
+
+.feature-card {
+    background: white;
+    text-align: center;
+    padding: 30px 25px;
+    border-radius: 15px;
+    transition: 0.3s ease;
+    height: 100%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+}
+
+.green {
+    background: #00d26a;
+}
+
+.blue {
+    background: #1ea7ff;
+}
+
+.pink {
+    background: #ff4081;
+}
+
+.feature-card h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.feature-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+}
+
+/* =========================================
+   Section Title
+========================================= */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+    color: #111;
+    font-weight: 700;
+}
+
+.section-title p {
+    color: #555;
+    font-size: 18px;
+}
+
+/* =========================================
+   Juice Section
+========================================= */
+.juice-section {
+    padding: 70px 0;
+    text-align: center;
+}
+
+.copyright span {
+    background: linear-gradient(135deg, #ff8a00, #e52e71);
+    font-size: 18px;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.juice-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+    height: 100%;
+}
+
+.juice-card:hover {
+    transform: translateY(-8px);
+}
+
+.juice-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.juice-card img:hover {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 22px;
+    text-align: left;
+}
+
+.card-content h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.card-content p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* =========================================
+   Buttons
+========================================= */
+.btn-custom {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 40px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.orange-pink {
+    background: linear-gradient(to right, #ff9800, #ff2d95);
+}
+
+.pink-red {
+    background: linear-gradient(to right, #ff2d95, #ff3b30);
+}
+
+.yellow-orange {
+    background: linear-gradient(to right, #ffc400, #ff7300);
+}
+
+.green-btn {
+    background: linear-gradient(to right, #10d463, #0ea75a);
+}
+
+.orange {
+    background: linear-gradient(to right, #ffb300, #ff6f00);
+}
+
+.purple-pink {
+    background: linear-gradient(to right, #b06cff, #ff2d95);
+}
+
+/* =========================================
+   Newsletter
+========================================= */
+.newsletter {
+    background: linear-gradient(to right, #ff7300, #ff2d95, #9b4dff);
+    padding: 90px 20px;
+}
+
+.news-title {
+    color: white;
+    font-size: 55px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.news-para {
+    color: #f3f3f3;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.news-input {
+    height: 60px;
+    border-radius: 50px;
+    border: none;
+    padding-left: 25px;
+    font-size: 16px;
+}
+
+.news-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.subscribe-btn {
+    height: 60px;
+    padding: 0 35px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #ff7300;
+    font-size: 18px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.subscribe-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   Footer
+========================================= */
+.footer-section {
+    background: #07142b;
+    color: white;
+}
+
+.footer-logo {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.footer-logo i {
+    color: #ff7b00;
+}
+
+.footer-text {
+    color: #b8bfd3;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.footer-heading {
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 14px;
+}
+
+.remove {
+    margin-top: -30px;
+}
+
+.footer-text {
+    margin-top: -10px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #b8bfd3;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+.footer-links a:hover {
+    background: linear-gradient(135deg, #ff8a00, #e52e71);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-left: 5px;
+}
+
+.footer-line {
+    border-color: #ff7300;
+    margin: 40px 0 20px;
+}
+
+/* =========================
+   SOCIAL ICONS
+========================= */
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-icons a {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #f1f1f1;
+
+    color: white;
+    font-size: 20px;
+
+    transition: 0.4s ease;
+    text-decoration: none;
+}
+/* FACEBOOK */
+
+.social-icons a:nth-child(1){
+    background-color: #1ea7ff;
+}
+
+/* FACEBOOK */
+
+.social-icons a:nth-child(1):hover {
+    background: #1877f2;
+    transform: translateY(-5px);
+}
+/* INSTAGRAM */
+.social-icons a:nth-child(2){
+      background: linear-gradient(45deg,
+
+            #cc2366, #f09433,
+            #e6683c,
+            #dc2743,
+            #cc2366,
+            #bc1888);
+}
+
+/* INSTAGRAM */
+
+.social-icons a:nth-child(2):hover {
+    background: linear-gradient(45deg,
+
+            #cc2366, #f09433,
+            #e6683c,
+            #dc2743,
+            #cc2366,
+            #bc1888);
+
+    transform: translateY(-5px);
+}
+/* WHATSAPP */
+.social-icons a:nth-child(3){
+     background: #25d366;
+}
+
+/* WHATSAPP */
+
+.social-icons a:nth-child(3):hover {
+    background: #25d366;
+    transform: translateY(-5px);
+}
+
+/* GITHUB */
+.social-icons a:nth-child(4){
+    background: #171515;
+}
+/* GITHUB */
+
+.social-icons a:nth-child(4):hover {
+    background: #171515;
+    transform: translateY(-5px);
+}
+.Success{
+     background: linear-gradient(135deg, #ff8a00, #e52e71);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.section{
+    margin-top: -100px;
+}
+@media(max-width:768px) {
+
+    .social-icons {
+        justify-content: center;
+    }
+
+}
+
+.name {
+    color: #ff2d95;
+}
+
+.signature {
+    font-weight: 700;
+}
+
+.copyright {
+    color: #b8bfd3;
+    margin: 0;
+    font-size: 16px;
+}
+
+/* =========================================
+   Animation
+========================================= */
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   Responsive - Tablet (992px)
+========================================= */
+@media (max-width: 992px) {
+    .hero-section {
+        padding: 80px 0;
+    }
+
+    .fresh {
+        font-size: 55px;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .heropara {
+        font-size: 17px;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-btn {
+        display: block;
+        margin: 0 auto;
+    }
+
+    .hero-image-div {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .news-title {
+        font-size: 42px;
+    }
+
+    .news-para {
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   Responsive - Mobile (768px)
+========================================= */
+@media (max-width: 768px) {
+    .newsletter {
+        padding: 70px 20px;
+    }
+
+    .news-title {
+        font-size: 32px;
+        line-height: 45px;
+    }
+
+    .news-para {
+        font-size: 16px;
+    }
+
+    .subscribe-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .footer-section {
+        text-align: center;
+    }
+
+    .footer-links a:hover {
+        padding-left: 0;
+    }
+}
+
+/* =========================================
+   Responsive - Small Mobile (576px)
+========================================= */
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+
+    .fresh {
+        font-size: 38px;
+        line-height: 1.2;
+    }
+
+    .heropara {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .hero-btn,
+    .learn-btn {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .hero-img {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .section-title h1 {
+        font-size: 32px;
+    }
+
+    .news-title {
+        font-size: 26px;
+        line-height: 38px;
+    }
+
+    .news-input {
+        height: 55px;
+    }
+
+    .subscribe-btn {
+        height: 55px;
+        font-size: 16px;
+    }
+}
